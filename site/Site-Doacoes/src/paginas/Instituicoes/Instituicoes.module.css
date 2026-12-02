@@ -1,0 +1,221 @@
+.pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #F5F5F5;
+}
+
+/* ---------- Topo: seta + título ---------- */
+.topo {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    padding: 1em 3%;
+    border-bottom: 1px solid #E8E8E8;
+}
+
+.voltar {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--preto);
+    padding: 0 0.2em;
+}
+
+.tituloTopo {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+/* ---------- Título e busca ---------- */
+.principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.2em 5% 2em;
+}
+
+.titulo {
+    margin: 0 0 0.5em;
+    font-size: 2rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+.busca {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    padding: 0.65em 1em;
+    background-color: var(--verdeChat);
+    border-radius: 8px;
+}
+
+.busca input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: var(--fonte);
+    font-size: 1rem;
+    color: var(--verdeEscuro);
+}
+
+.busca input::placeholder {
+    color: #4F8F5F;
+}
+
+/* ---------- Lista de cards ---------- */
+.lista {
+    width: 100%;
+    max-width: 780px;
+    margin-top: 1.5em;
+}
+
+.sugestoes {
+    margin: 0 0 0.5em;
+    color: #555555;
+    font-size: 1.1rem;
+}
+
+.aviso {
+    color: #555555;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr auto;
+    align-items: center;
+    margin-bottom: 1.2em;
+    padding: 0.6em 0.8em;
+    background-color: var(--branco);
+    border-radius: 8px;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    color: inherit;
+    text-decoration: none;
+}
+
+.info:hover .nome {
+    text-decoration: underline;
+}
+
+.foto,
+.semFoto {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.semFoto {
+    background-color: var(--cinza);
+}
+
+.nome {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.descricao {
+    margin: 0.2em 0 0;
+    font-size: 0.8rem;
+}
+
+.recursos {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 1em;
+    border-left: 1px solid #9BD9B0;
+}
+
+.recursos span {
+    font-size: 0.75rem;
+    color: #555555;
+}
+
+.recursos p {
+    margin: 0.3em 0 0;
+}
+
+.acao {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding-left: 1.2em;
+    border-left: 1px solid #9BD9B0;
+}
+
+.doar {
+    padding: 0.5em 1.8em;
+    background-color: var(--verdeClaro);
+    color: var(--branco);
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    font-family: var(--fonte);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.doar:hover {
+    background-color: var(--verdeEscuro);
+}
+
+/* ---------- Celular: os blocos do card ficam um embaixo do outro ---------- */
+@media (max-width: 640px) {
+    .topo {
+        gap: 0.8em;
+    }
+
+    .tituloTopo {
+        font-size: 1.25rem;
+    }
+
+    .titulo {
+        font-size: 1.7rem;
+    }
+
+    .busca input {
+        font-size: 0.95rem;
+    }
+
+    .card {
+        grid-template-columns: 1fr;
+        gap: 0.8em;
+        padding: 1em;
+    }
+
+    .recursos,
+    .acao {
+        padding: 0.8em 0 0;
+        border-left: none;
+        border-top: 1px solid #9BD9B0;
+    }
+
+    .doar {
+        width: 100%;
+        padding: 0.65em 1.5em;
+        font-size: 1.2rem;
+    }
+}

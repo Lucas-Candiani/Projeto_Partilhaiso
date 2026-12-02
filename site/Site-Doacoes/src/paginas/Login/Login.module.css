@@ -1,0 +1,292 @@
+.pagina {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+}
+
+/* ---------- Barra lateral ---------- */
+.lateral {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2.8em;
+    padding: 2em 2em 3em;
+    border-right: 1px solid var(--cinza);
+}
+
+.logo {
+    height: 56px;
+}
+
+.botaoLogin {
+    display: inline-block;
+    background-color: var(--verdeClaro);
+    color: var(--branco);
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.25em 0.7em;
+    border-radius: 6px;
+}
+
+.textoCadastro { /* Esconde o texto "Ainda não tem conta?" para o computador */
+    display: none;
+}
+
+/* Linhas em "árvore" ligando o Log in aos links de cadastro */
+.subitens {
+    list-style: none;
+    margin: 0 0 0 1.2em;
+    padding: 0;
+}
+
+.subitens li {
+    position: relative;
+    padding: 0.7em 0 0.7em 1.5em;
+}
+
+.subitens li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.2em;
+    height: 50%;
+    border-left: 1px solid var(--verdeClaro);
+    border-bottom: 1px solid var(--verdeClaro);
+}
+
+.subitens li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 50%;
+    border-left: 1px solid var(--verdeClaro);
+}
+
+.subitens a {
+    color: var(--verdeEscuro);
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.subitens a:hover {
+    text-decoration: underline;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin-top: auto; /* Empurra apenas este bloco para a parte de baixo da barra lateral */
+}
+
+.menu a {
+    color: var(--verdeClaro);
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    color: var(--verdeEscuro);
+}
+
+/* ---------- Formulário ---------- */
+.principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2em 5% 4em 0;
+}
+
+.caixaFormulario {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 18%; /* Puxa o formulário levemente para a esquerda no computador */
+}
+
+.titulo {
+    margin: 0 0 0.8em;
+    font-size: 2.8rem;
+    font-weight: 400;
+}
+
+.formulario {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.formulario label {
+    font-weight: 600;
+    margin-bottom: 0.4em;
+}
+
+.formulario input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.9em;
+    margin-bottom: 1em;
+    border: 1px solid var(--preto);
+    border-radius: 6px;
+    font-family: var(--fonte);
+    font-size: 1rem;
+}
+
+.esqueci {
+    align-self: flex-end;
+    margin-top: -0.6em;
+    margin-bottom: 1em;
+    color: var(--preto);
+    font-size: 0.85rem;
+}
+
+.entrar {
+    padding: 0.55em;
+    background-color: var(--verdeClaro);
+    color: var(--branco);
+    border: none;
+    border-radius: 6px;
+    font-family: var(--fonte);
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.entrar:hover {
+    background-color: var(--verdeEscuro);
+}
+
+.erro {
+    margin: 0 0 0.8em;
+    color: var(--vermelho);
+    font-size: 0.9rem;
+}
+
+/* ---------- Celular e Tablet ---------- */
+@media (max-width: 850px) {
+    .pagina {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .lateral {
+        display: contents;
+    }
+
+    /* 1. Topo limpo: apenas a logo centralizada */
+    .lateral > a {
+        order: 1;
+        display: flex;
+        justify-content: center;
+        padding: 1.2em 5%;
+        margin: 0;
+        border-bottom: 1px solid var(--cinza);
+    }
+
+    .logo {
+        height: 46px;
+    }
+
+    /* 2. Formulário de login direto abaixo do topo */
+    .principal {
+        order: 2;
+        justify-content: flex-start;
+        padding: 1.8em 5% 1.5em;
+    }
+
+    .caixaFormulario {
+        margin-right: 0;
+        max-width: 380px;
+    }
+
+    .titulo {
+        font-size: 2rem;
+        margin-bottom: 0.7em;
+    }
+
+    /* 3. Opções de cadastro abaixo do botão Entrar, em formato de cartões limpos */
+    .navegacaoCadastro {
+        order: 3;
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto 2em;
+        padding: 1.4em 5% 0;
+        border-top: 1px solid var(--cinza);
+        box-sizing: border-box;
+    }
+
+    /* Esconde a pílula redundante "Log in" no celular */
+    .botaoLogin {
+        display: none;
+    }
+
+    .textoCadastro {
+        display: block;
+        text-align: center;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--preto);
+        margin: 0 0 0.9em;
+    }
+
+    .subitens {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8em;
+    }
+
+    .subitens li {
+        padding: 0;
+    }
+
+    /* Remove as linhas em árvore no celular */
+    .subitens li::before,
+    .subitens li::after {
+        display: none;
+    }
+
+    .subitens a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5em;
+        padding: 0.75em 1em;
+        border: 1px solid var(--verdeClaro);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        background-color: var(--branco);
+        transition: background-color 0.2s;
+    }
+
+    .subitens a:hover {
+        background-color: #f2fbf5;
+        text-decoration: none;
+    }
+
+    /* 4. Links institucionais no rodapé */
+    .menu {
+        order: 4;
+        flex-direction: row;
+        justify-content: center;
+        gap: 2em;
+        margin: auto 1.5em 0;
+        padding: 1.2em 0 2em;
+        border-top: 1px solid var(--cinza);
+    }
+
+    .menu a {
+        font-size: 1.1rem;
+    }
+}
