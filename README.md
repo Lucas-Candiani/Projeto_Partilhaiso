@@ -1,4 +1,4 @@
-# Projeto-Partilha-so
+# Projeto-Partilhaiso
 Projeto desenvolvido durante a disciplina de Projeto Integrador II
 
 O Projeto Partilhaíso Doações consiste na criação de um site / plataforma web que funciona como um centralizador de instituições benificentes.
